@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPA Mobile with Vue Router</title>
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Vue.js 2 -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+
+  <!-- Vue Router -->
+  <script src="https://unpkg.com/vue-router@3.5.4/dist/vue-router.js"></script>
+
+  <style>
+    body {
+      background-color: #f9fafb;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Floating Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      background: white;
+      border-radius: 9999px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      transition: all 0.3s ease;
+      color: #9ca3af;
+    }
+
+    .nav-item.active {
+      color: #6366f1;
+      transform: translateY(-3px);
+    }
+
+    .icon {
+      font-size: 20px;
+      display: block;
+    }
+
+    .active-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 25%;
+      background: linear-gradient(to right, #6366f1, #8b5cf6);
+      border-radius: 9999px;
+      transition: transform 0.3s ease;
+    }
+
+    /* Fade Transition */
+    .fade-enter-active, .fade-leave-active {
+      transition: opacity 0.3s ease;
+    }
+    .fade-enter, .fade-leave-to {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white text-center py-3 text-lg font-semibold shadow-md">
+      {{ currentPageTitle }}
+    </header>
+
+    <!-- Route Content -->
+    <transition name="fade" mode="out-in">
+      <router-view class="flex-1 p-5" :key="$route.fullPath"></router-view>
+    </transition>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav fixed bottom-2 left-1/2 transform -translate-x-1/2 w-[90%] bg-white rounded-full shadow-lg flex justify-around py-3 z-50">
+      <div class="active-indicator" :style="indicatorStyle"></div>
+
+      <router-link to="/" class="nav-item" :class="{ active: isActive('/') }">
+        <span class="icon">🏠</span>
+        <span class="text-xs">Home</span>
+      </router-link>
+
+      <router-link to="/search" class="nav-item" :class="{ active: isActive('/search') }">
+        <span class="icon">🔍</span>
+        <span class="text-xs">Search</span>
+      </router-link>
+
+      <router-link to="/notif" class="nav-item" :class="{ active: isActive('/notif') }">
+        <span class="icon">🔔</span>
+        <span class="text-xs">Notif</span>
+      </router-link>
+
+      <router-link to="/profile" class="nav-item" :class="{ active: isActive('/profile') }">
+        <span class="icon">👤</span>
+        <span class="text-xs">Profile</span>
+      </router-link>
+    </nav>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/pages/Home.js"></script>
+  <script src="js/pages/Search.js"></script>
+  <script src="js/pages/Notif.js"></script>
+  <script src="js/pages/Profile.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
